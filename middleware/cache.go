@@ -10,8 +10,9 @@ func Cache() func(c *gin.Context) {
 	return func(c *gin.Context) {
 		path := c.Request.URL.Path
 		switch {
-		case path == "/":
-			c.Header("Cache-Control", "no-cache")
+		case path == "/" || path == "/index.html":
+			// HTML entry points must not outlive a deployment that replaces the chunks they reference.
+			c.Header("Cache-Control", "no-store")
 		case strings.HasPrefix(path, "/static/"):
 			// Content-hashed build assets (index.<hash>.js, etc.).
 			c.Header("Cache-Control", "public, max-age=31536000, immutable")
