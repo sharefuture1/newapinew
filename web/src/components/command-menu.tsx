@@ -105,7 +105,7 @@ export function CommandMenu() {
             {allowUserTheme !== false && (
               <>
                 <CommandSeparator />
-                <CommandGroup heading='Theme'>
+                <CommandGroup heading={t('Theme')}>
                   <CommandItem
                     onSelect={() => runCommand(() => setTheme('light'))}
                   >

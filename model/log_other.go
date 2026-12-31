@@ -286,6 +286,9 @@ func formatLogOtherJSON(value string, visibility logOtherVisibility) string {
 	}
 
 	if !changed {
+		if visibility == logOtherVisibilityUser {
+			return common.PublicErrorFieldsJSON(value)
+		}
 		return value
 	}
 	formatted, err := common.Marshal(values)
@@ -294,6 +297,9 @@ func formatLogOtherJSON(value string, visibility logOtherVisibility) string {
 			return value
 		}
 		return "{}"
+	}
+	if visibility == logOtherVisibilityUser {
+		return common.PublicErrorFieldsJSON(string(formatted))
 	}
 	return string(formatted)
 }

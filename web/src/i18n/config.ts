@@ -100,4 +100,22 @@ export const i18nReady = i18n
     },
   })
 
+const htmlLangByLanguage: Record<string, string> = {
+  en: 'en',
+  zhCN: 'zh-CN',
+  zhTW: 'zh-TW',
+  fr: 'fr',
+  ru: 'ru',
+  ja: 'ja',
+  vi: 'vi',
+}
+
+function syncHtmlLang(language: string) {
+  if (typeof document === 'undefined') return
+  document.documentElement.lang = htmlLangByLanguage[language] ?? 'en'
+}
+
+i18n.on('languageChanged', syncHtmlLang)
+void i18nReady.then(() => syncHtmlLang(i18n.language))
+
 export default i18n
