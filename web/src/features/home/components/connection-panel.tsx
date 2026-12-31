@@ -52,6 +52,12 @@ export function ConnectionPanel(props: ConnectionPanelProps) {
   }, [status])
 
   const fullUrl = `${baseUrl}/v1`
+  const curlExample = [
+    `curl ${fullUrl}/chat/completions \\`,
+    '  -H "Authorization: Bearer $WENDINGAI_API_KEY" \\',
+    '  -H "Content-Type: application/json" \\',
+    `  -d '{"model":"gpt-5.6-luna","messages":[{"role":"user","content":"Hello"}]}'`,
+  ].join('\n')
   const docsUrl =
     typeof status?.docs_link === 'string' && status.docs_link
       ? status.docs_link
@@ -81,6 +87,22 @@ export function ConnectionPanel(props: ConnectionPanelProps) {
               />
             )}
           </div>
+        </div>
+
+        <div className='min-w-0'>
+          <div className='flex items-center justify-between gap-2'>
+            <p className='text-muted-foreground text-xs font-medium tracking-wide uppercase'>
+              {t('Quick start')}
+            </p>
+            <CopyButton
+              value={curlExample}
+              tooltip={t('Copy curl example')}
+              className='shrink-0'
+            />
+          </div>
+          <pre className='bg-muted/40 mt-2 overflow-x-auto rounded-lg border p-3 font-mono text-[11px] leading-relaxed whitespace-pre sm:text-xs'>
+            {curlExample}
+          </pre>
         </div>
 
         <div className='border-border/60 flex flex-wrap items-center gap-2 border-t pt-4'>

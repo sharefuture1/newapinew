@@ -123,6 +123,15 @@ export function Hero(props: HeroProps) {
                 {t('稳定点AI Shop')}
               </Button>
             </div>
+            {!props.isAuthenticated && (
+              <Link
+                to='/sign-in'
+                className='text-foreground hover:text-primary group mt-4 mr-5 inline-flex items-center gap-1 text-sm font-medium transition-colors'
+              >
+                {t('Sign in')}
+                <ArrowRight className='size-3.5 transition-transform duration-200 group-hover:translate-x-0.5' />
+              </Link>
+            )}
             <Link
               to='/pricing'
               className='text-muted-foreground hover:text-foreground group mt-4 inline-flex items-center gap-1 text-sm font-medium transition-colors'
