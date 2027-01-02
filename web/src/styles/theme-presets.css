@@ -426,10 +426,12 @@ For commercial licensing, please contact support@quantumnous.com
  *   - `anthropic`: warm cream surfaces are a brand choice, NOT a primary-mix
  *     derivation (the Anthropic system deliberately uses warm neutrals for
  *     cards/borders rather than tinting them with the clay accent).
- *   - `simple-large`: keeps intentionally neutral, high-contrast surfaces. */
+ *   - `simple-large`: keeps intentionally neutral, high-contrast surfaces.
+ *   - `wending`: WendingAI house system — neutral gray surfaces are the
+ *     design, not an indigo primary-mix derivation. */
 [data-theme-preset]:not([data-theme-preset='default']):not(
-  [data-theme-preset='anthropic']
-):not([data-theme-preset='simple-large']) {
+    [data-theme-preset='anthropic']
+  ):not([data-theme-preset='simple-large']):not([data-theme-preset='wending']) {
   --card: color-mix(in oklch, var(--primary) 3%, var(--background));
   --popover: color-mix(in oklch, var(--primary) 5%, var(--background));
   --muted: color-mix(in oklch, var(--primary) 7%, var(--background));
@@ -454,7 +456,7 @@ For commercial licensing, please contact support@quantumnous.com
 .dark
   [data-theme-preset]:not([data-theme-preset='default']):not(
     [data-theme-preset='anthropic']
-  ):not([data-theme-preset='simple-large']) {
+  ):not([data-theme-preset='simple-large']):not([data-theme-preset='wending']) {
   --card: color-mix(in oklch, var(--primary) 8%, var(--background));
   --popover: color-mix(in oklch, var(--primary) 12%, var(--background));
   --muted: color-mix(in oklch, var(--primary) 12%, var(--background));
@@ -610,6 +612,123 @@ For commercial licensing, please contact support@quantumnous.com
 
   --skeleton-base: oklch(0.305 0.004 60);
   --skeleton-highlight: oklch(0.41 0.004 60);
+}
+
+/* ── WendingAI ────────────────────────────────────────────────────────── */
+/*
+ * WendingAI house visual system (2027-01): neutral gray-white canvas,
+ * indigo #4f46e5 as the single accent, sans-serif body. Opted out of the
+ * semantic surface bridge above so surfaces stay neutral gray instead of
+ * being tinted by the indigo primary.
+ */
+[data-theme-preset='wending'] {
+  --background: oklch(0.99 0.002 260);
+  --foreground: oklch(0.21 0.01 260);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.01 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.01 260);
+
+  --primary: oklch(0.511 0.262 277); /* #4f46e5 indigo */
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.967 0.003 264);
+  --secondary-foreground: oklch(0.28 0.015 260);
+
+  --muted: oklch(0.967 0.003 264);
+  --muted-foreground: oklch(0.446 0.03 257); /* slate-600, AA on canvas */
+  --accent: oklch(0.95 0.01 270);
+  --accent-foreground: oklch(0.28 0.015 260);
+
+  --destructive: oklch(0.577 0.215 27);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.527 0.154 150);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.769 0.188 70);
+  --warning-foreground: oklch(0.21 0.01 260);
+  --info: oklch(0.546 0.215 263);
+  --info-foreground: oklch(0.985 0 0);
+  --neutral: oklch(0.446 0.03 257);
+  --neutral-foreground: oklch(0.985 0 0);
+
+  --border: oklch(0.929 0.013 255);
+  --input: oklch(0.929 0.013 255);
+  --ring: oklch(0.511 0.262 277);
+
+  --chart-1: oklch(0.511 0.262 277); /* indigo */
+  --chart-2: oklch(0.6 0.15 163); /* emerald */
+  --chart-3: oklch(0.65 0.17 55); /* amber */
+  --chart-4: oklch(0.6 0.2 15); /* rose */
+  --chart-5: oklch(0.62 0.14 235); /* sky */
+
+  --sidebar: oklch(0.985 0.002 260);
+  --sidebar-foreground: oklch(0.28 0.015 260);
+  --sidebar-primary: oklch(0.511 0.262 277);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.95 0.01 270);
+  --sidebar-accent-foreground: oklch(0.28 0.015 260);
+  --sidebar-border: oklch(0.929 0.013 255);
+  --sidebar-ring: oklch(0.511 0.262 277);
+
+  --skeleton-base: oklch(0.94 0.004 260);
+  --skeleton-highlight: oklch(0.97 0.003 260);
+
+  --radius: 0.625rem;
+  --font-body: var(--font-ui-sans);
+}
+.dark [data-theme-preset='wending'] {
+  --background: oklch(0.16 0.01 260);
+  --foreground: oklch(0.96 0.003 260);
+  --card: oklch(0.205 0.01 260);
+  --card-foreground: oklch(0.96 0.003 260);
+  --popover: oklch(0.225 0.01 260);
+  --popover-foreground: oklch(0.96 0.003 260);
+
+  /* Indigo lifts for AA on dark surfaces; dark text on the filled accent. */
+  --primary: oklch(0.68 0.17 276);
+  --primary-foreground: oklch(0.18 0.02 270);
+
+  --secondary: oklch(0.26 0.01 260);
+  --secondary-foreground: oklch(0.94 0.003 260);
+
+  --muted: oklch(0.24 0.01 260);
+  --muted-foreground: oklch(0.75 0.015 260); /* AA on dark canvas */
+  --accent: oklch(0.28 0.02 270);
+  --accent-foreground: oklch(0.97 0.003 260);
+
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.72 0.15 155);
+  --success-foreground: oklch(0.16 0.01 260);
+  --warning: oklch(0.8 0.15 75);
+  --warning-foreground: oklch(0.18 0.01 260);
+  --info: oklch(0.72 0.14 250);
+  --info-foreground: oklch(0.16 0.01 260);
+  --neutral: oklch(0.75 0.015 260);
+  --neutral-foreground: oklch(0.16 0.01 260);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.68 0.17 276);
+
+  --chart-1: oklch(0.68 0.17 276);
+  --chart-2: oklch(0.72 0.15 163);
+  --chart-3: oklch(0.78 0.15 60);
+  --chart-4: oklch(0.72 0.18 15);
+  --chart-5: oklch(0.75 0.13 235);
+
+  --sidebar: oklch(0.145 0.01 260);
+  --sidebar-foreground: oklch(0.93 0.003 260);
+  --sidebar-primary: oklch(0.68 0.17 276);
+  --sidebar-primary-foreground: oklch(0.18 0.02 270);
+  --sidebar-accent: oklch(0.26 0.02 270);
+  --sidebar-accent-foreground: oklch(0.97 0.003 260);
+  --sidebar-border: oklch(1 0 0 / 11%);
+  --sidebar-ring: oklch(0.68 0.17 276);
+
+  --skeleton-base: oklch(0.26 0.01 260);
+  --skeleton-highlight: oklch(0.35 0.01 260);
 }
 
 /* ── Font axis ────────────────────────────────────────────────────────────

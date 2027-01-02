@@ -16,20 +16,20 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 For commercial licensing, please contact support@quantumnous.com
 */
-// Modified by WendingAI (2026-11): removed third-party client links (AGPLv3
-// §7(c) change marking).
+// Modified by WendingAI (2026-11, 2027-01): dark terminal quick-start card
+// with curl/Python tabs; no third-party client links (AGPLv3 §7(c)).
 import { Link } from '@tanstack/react-router'
-import { Boxes, KeyRound } from 'lucide-react'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { CopyButton } from '@/components/copy-button'
-import { Button } from '@/components/ui/button'
 import { useStatus } from '@/hooks/use-status'
 import { cn } from '@/lib/utils'
 
 /** The OpenAI-compatible route every client dials first. */
 const PRIMARY_ENDPOINT = '/chat/completions'
+
+type QuickStartTab = 'curl' | 'python'
 
 interface ConnectionPanelProps {
   className?: string
@@ -38,6 +38,7 @@ interface ConnectionPanelProps {
 export function ConnectionPanel(props: ConnectionPanelProps) {
   const { t } = useTranslation()
   const { status } = useStatus()
+  const [tab, setTab] = useState<QuickStartTab>('curl')
 
   // Admins set `server_address`; fall back to the address the visitor is on.
   const baseUrl = useMemo(() => {
@@ -58,107 +59,123 @@ export function ConnectionPanel(props: ConnectionPanelProps) {
     '  -H "Content-Type: application/json" \\',
     `  -d '{"model":"gpt-5.6-luna","messages":[{"role":"user","content":"Hello"}]}'`,
   ].join('\n')
+  const pythonExample = [
+    'import os',
+    'from openai import OpenAI',
+    '',
+    'client = OpenAI(',
+    `    base_url="${fullUrl}",`,
+    '    api_key=os.environ["WENDINGAI_API_KEY"],',
+    ')',
+    'resp = client.chat.completions.create(',
+    '    model="gpt-5.6-luna",',
+    '    messages=[{"role": "user", "content": "Hello"}],',
+    ')',
+    'print(resp.choices[0].message.content)',
+  ].join('\n')
+  const example = tab === 'curl' ? curlExample : pythonExample
   const docsUrl =
     typeof status?.docs_link === 'string' && status.docs_link
       ? status.docs_link
       : undefined
 
+  const tabs: { value: QuickStartTab; label: string }[] = [
+    { value: 'curl', label: 'curl' },
+    { value: 'python', label: 'Python' },
+  ]
+
   return (
     <div
       className={cn(
-        'bg-card/60 grid overflow-hidden rounded-2xl border backdrop-blur md:grid-cols-2',
+        'min-w-0 overflow-hidden rounded-2xl bg-zinc-950 text-zinc-100 shadow-xl shadow-zinc-950/10 ring-1 ring-zinc-800 dark:ring-zinc-700/60',
         props.className
       )}
     >
-      <div className='flex min-w-0 flex-col justify-between gap-6 p-5 sm:p-7'>
-        <div className='min-w-0'>
-          <p className='text-muted-foreground text-xs font-medium tracking-wide uppercase'>
-            {t('Base URL')}
+      <div className='flex items-center gap-2 border-b border-zinc-800 px-4 py-3 sm:px-5'>
+        <span aria-hidden='true' className='flex gap-1.5'>
+          <span className='size-2.5 rounded-full bg-zinc-700' />
+          <span className='size-2.5 rounded-full bg-zinc-700' />
+          <span className='size-2.5 rounded-full bg-zinc-700' />
+        </span>
+        <div
+          role='tablist'
+          aria-label={t('Quick start')}
+          className='ml-2 flex items-center gap-1'
+        >
+          {tabs.map((item) => (
+            <button
+              key={item.value}
+              type='button'
+              role='tab'
+              aria-selected={tab === item.value}
+              onClick={() => setTab(item.value)}
+              className={cn(
+                'rounded-md px-2.5 py-1 font-mono text-xs font-medium transition-colors',
+                tab === item.value
+                  ? 'bg-zinc-800 text-white'
+                  : 'text-zinc-400 hover:text-zinc-200'
+              )}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <CopyButton
+          value={example}
+          tooltip={
+            tab === 'curl' ? t('Copy curl example') : t('Copy Python example')
+          }
+          className='ml-auto shrink-0 text-zinc-300 hover:bg-zinc-800 hover:text-white'
+        />
+      </div>
+
+      <div className='px-4 pt-4 sm:px-5'>
+        <p className='text-[11px] font-medium tracking-wide text-zinc-500 uppercase'>
+          {t('Base URL')}
+        </p>
+        <div className='mt-1 flex min-w-0 items-center gap-1'>
+          <p className='min-w-0 truncate font-mono text-base font-semibold text-white sm:text-lg'>
+            {fullUrl}
           </p>
-          <div className='mt-2 flex min-w-0 items-center gap-2'>
-            <p className='min-w-0 truncate font-mono text-lg leading-tight font-semibold sm:text-2xl'>
-              {fullUrl}
-            </p>
-            {baseUrl && (
-              <CopyButton
-                value={fullUrl}
-                tooltip={t('Copy base URL')}
-                className='shrink-0'
-              />
-            )}
-          </div>
-        </div>
-
-        <div className='min-w-0'>
-          <div className='flex items-center justify-between gap-2'>
-            <p className='text-muted-foreground text-xs font-medium tracking-wide uppercase'>
-              {t('Quick start')}
-            </p>
+          {baseUrl && (
             <CopyButton
-              value={curlExample}
-              tooltip={t('Copy curl example')}
-              className='shrink-0'
+              value={fullUrl}
+              tooltip={t('Copy base URL')}
+              className='shrink-0 text-zinc-300 hover:bg-zinc-800 hover:text-white'
             />
-          </div>
-          <pre className='bg-muted/40 mt-2 overflow-x-auto rounded-lg border p-3 font-mono text-[11px] leading-relaxed whitespace-pre sm:text-xs'>
-            {curlExample}
-          </pre>
-        </div>
-
-        <div className='border-border/60 flex flex-wrap items-center gap-2 border-t pt-4'>
-          <span className='bg-primary/10 text-primary rounded px-1.5 py-0.5 font-mono text-[11px] font-bold tracking-wide'>
-            POST
-          </span>
-          <span className='text-muted-foreground min-w-0 truncate font-mono text-sm'>
-            {PRIMARY_ENDPOINT}
-          </span>
+          )}
         </div>
       </div>
 
-      <div className='border-border/60 flex min-w-0 flex-col justify-between gap-6 border-t p-5 sm:p-7 md:border-t-0 md:border-l'>
-        <div className='min-w-0'>
-          <p className='text-muted-foreground text-xs font-medium tracking-wide uppercase'>
-            {t('Supported Applications')}
-          </p>
-          <p className='mt-2 text-sm leading-relaxed'>
-            {t(
-              'Any OpenAI-compatible client works: fill in the base URL above with an API key from the console.'
-            )}
-          </p>
-        </div>
+      <pre className='overflow-x-auto px-4 py-4 font-mono text-[11px] leading-relaxed whitespace-pre text-zinc-200 sm:px-5 sm:text-xs'>
+        {example}
+      </pre>
 
-        <div className='flex flex-wrap gap-2'>
-          <Button
-            variant='secondary'
-            size='sm'
-            className='h-9 px-4'
-            render={<Link to='/keys' />}
+      <div className='flex flex-wrap items-center gap-2 border-t border-zinc-800 px-4 py-3 sm:px-5'>
+        <span className='rounded bg-indigo-500/20 px-1.5 py-0.5 font-mono text-[11px] font-bold tracking-wide text-indigo-300'>
+          POST
+        </span>
+        <span className='min-w-0 truncate font-mono text-sm text-zinc-400'>
+          {PRIMARY_ENDPOINT}
+        </span>
+        <span className='ml-auto flex items-center gap-4 text-xs'>
+          <Link
+            to='/keys'
+            className='font-medium text-zinc-300 transition-colors hover:text-white'
           >
-            <KeyRound className='size-4' aria-hidden='true' />
             {t('API Keys')}
-          </Button>
-          <Button
-            variant='secondary'
-            size='sm'
-            className='h-9 px-4'
-            render={<Link to='/pricing' />}
-          >
-            <Boxes className='size-4' aria-hidden='true' />
-            {t('Model Square')}
-          </Button>
+          </Link>
           {docsUrl && (
-            <Button
-              variant='outline'
-              size='sm'
-              className='h-9 px-4'
-              render={
-                <a href={docsUrl} target='_blank' rel='noopener noreferrer' />
-              }
+            <a
+              href={docsUrl}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='font-medium text-zinc-300 transition-colors hover:text-white'
             >
               {t('Docs')}
-            </Button>
+            </a>
           )}
-        </div>
+        </span>
       </div>
     </div>
   )
