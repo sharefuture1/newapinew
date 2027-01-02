@@ -275,7 +275,10 @@ describe('admin-forced appearance', () => {
 
     expect(screen.getByLabelText('Theme mode')).toHaveTextContent('dark')
     expect(document.documentElement).toHaveClass('dark')
-    expect(document.body).toHaveAttribute('data-theme-preset', 'anthropic')
+    // Legacy forced 'anthropic' maps to the house 'wending' preset
+    // (stored DB value unchanged), with the sans body font.
+    expect(document.body).toHaveAttribute('data-theme-preset', 'wending')
+    expect(document.body).toHaveAttribute('data-theme-font', 'sans')
   })
 
   it('ignores user attempts to change the theme or preset', async () => {
@@ -289,7 +292,7 @@ describe('admin-forced appearance', () => {
 
     expect(screen.getByLabelText('Theme mode')).toHaveTextContent('dark')
     expect(document.documentElement).toHaveClass('dark')
-    expect(document.body).toHaveAttribute('data-theme-preset', 'anthropic')
+    expect(document.body).toHaveAttribute('data-theme-preset', 'wending')
     expect(localStorage.getItem('newapi:theme:v1:mode')).toBeNull()
   })
 
@@ -301,10 +304,7 @@ describe('admin-forced appearance', () => {
 
     expect(screen.getByLabelText('Theme mode')).toHaveTextContent('light')
     expect(document.documentElement).toHaveClass('light')
-    expect(document.body).toHaveAttribute(
-      'data-theme-preset',
-      'ocean-breeze'
-    )
+    expect(document.body).toHaveAttribute('data-theme-preset', 'ocean-breeze')
   })
 })
 

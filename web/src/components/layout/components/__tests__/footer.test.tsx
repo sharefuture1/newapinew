@@ -46,7 +46,7 @@ vi.mock('@/hooks/use-system-config', () => ({
 
 async function renderFooter() {
   const root = createRootRoute()
-  const routes = ['/', '/about'].map((path) =>
+  const routes = ['/', '/about', '/pricing'].map((path) =>
     createRoute({
       getParentRoute: () => root,
       path,
@@ -86,6 +86,41 @@ describe('site footer', () => {
     const footer = document.querySelector('.custom-footer')
     expect(footer?.querySelector('script')).toBeNull()
     expect(footer?.querySelector('img')?.getAttribute('onerror')).toBeNull()
+  })
+
+  it('links pricing and the shop from the custom footer', async () => {
+    config.footerHtml = 'Telegram @wendingai'
+    await renderFooter()
+
+    expect(screen.getByRole('link', { name: 'Pricing' })).toHaveAttribute(
+      'href',
+      '/pricing'
+    )
+    const shop = screen.getByRole('link', { name: 'WendingAI Shop' })
+    expect(shop).toHaveAttribute('href', 'https://shop.wending.ai/')
+    expect(shop).toHaveAttribute('target', '_blank')
+  })
+
+  it('refreshes a stale copyright year in the custom footer HTML', async () => {
+    config.footerHtml = '<span>&copy; 2026 WendingAI</span>'
+    await renderFooter()
+
+    const year = new Date().getFullYear()
+    await waitFor(() =>
+      expect(document.querySelector('.custom-footer')?.textContent).toContain(
+        `© ${year} WendingAI`
+      )
+    )
+  })
+
+  it('links pricing from the fallback footer', async () => {
+    config.footerHtml = ''
+    await renderFooter()
+
+    expect(screen.getByRole('link', { name: 'Pricing' })).toHaveAttribute(
+      'href',
+      '/pricing'
+    )
   })
 
   it('uses the 稳定点AI tagline instead of the generic upstream one', async () => {

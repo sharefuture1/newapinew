@@ -38,6 +38,13 @@ export const THEME_PRESETS = [
     swatches: ['oklch(0.984 0.005 95)', 'oklch(0.685 0.142 38)'],
   },
   {
+    // WendingAI's own visual system: neutral gray-white canvas, indigo
+    // (#4f46e5) accent, sans-serif body. See theme-presets.css.
+    value: 'wending',
+    name: 'WendingAI',
+    swatches: ['oklch(0.99 0.002 260)', 'oklch(0.511 0.262 277)'],
+  },
+  {
     value: 'simple-large',
     name: 'Simple Large-font',
     swatches: ['oklch(0.15 0 0)', 'oklch(0.99 0 0)'],
@@ -161,6 +168,7 @@ export const PRESET_DEFAULT_FONT: Partial<
   Record<ThemePreset, ResolvedThemeFont>
 > = {
   anthropic: 'serif',
+  wending: 'sans',
 }
 
 /**

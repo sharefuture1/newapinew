@@ -25,6 +25,7 @@ import { useTranslation } from 'react-i18next'
 import { useStatus } from '@/hooks/use-status'
 import { useSystemConfig } from '@/hooks/use-system-config'
 import { cn } from '@/lib/utils'
+import { WENDING_SHOP_URL } from '@/lib/wending-brand'
 
 interface FooterLink {
   text: string
@@ -120,6 +121,16 @@ function LegalLinks(props: { leadingSeparator?: boolean }) {
 // Modified by WendingAI (2026-11): the admin-configured footer HTML goes
 // through DOMPurify like every other HTML setting. DOMPurify is loaded on
 // demand so it stays out of the landing-page chunk.
+// Modified by WendingAI (2027-01): keep the copyright year in the
+// admin-configured footer HTML current without editing the stored setting.
+// Only a 4-digit year directly after a copyright mark is replaced.
+function refreshCopyrightYear(html: string, year: number): string {
+  return html.replaceAll(
+    /((?:\u00a9|&copy;|&#169;|&#xA9;)\s*)\d{4}/gi,
+    `$1${year}`
+  )
+}
+
 function useSanitizedFooterHtml(footerHtml?: string | null): string | null {
   const [sanitized, setSanitized] = useState<{
     source: string
@@ -133,7 +144,10 @@ function useSanitizedFooterHtml(footerHtml?: string | null): string | null {
         if (cancelled) return
         setSanitized({
           source: footerHtml,
-          html: module.default.sanitize(footerHtml),
+          html: refreshCopyrightYear(
+            module.default.sanitize(footerHtml),
+            new Date().getFullYear()
+          ),
         })
       })
       .catch(() => {
@@ -237,6 +251,26 @@ export function Footer(props: FooterProps) {
             />
             <div className='border-border/60 text-muted-foreground flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t pt-4 text-xs sm:w-auto sm:justify-end sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5'>
               <Link
+                to='/pricing'
+                className='hover:text-foreground transition-colors duration-200'
+              >
+                {t('Pricing')}
+              </Link>
+              <span aria-hidden='true' className='text-muted-foreground/30'>
+                ·
+              </span>
+              <a
+                href={WENDING_SHOP_URL}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='hover:text-foreground transition-colors duration-200'
+              >
+                {t('WendingAI Shop')}
+              </a>
+              <span aria-hidden='true' className='text-muted-foreground/30'>
+                ·
+              </span>
+              <Link
                 to='/about'
                 className='hover:text-foreground transition-colors duration-200'
               >
@@ -276,14 +310,14 @@ export function Footer(props: FooterProps) {
           {/* Links columns */}
           {isDemoSiteMode && (
             <div className='grid grid-cols-3 gap-8 md:gap-16'>
-              {displayColumns.map((column, index) => (
-                <div key={index}>
+              {displayColumns.map((column) => (
+                <div key={column.title}>
                   <p className='text-muted-foreground/50 mb-3 text-xs font-medium tracking-wider uppercase'>
                     {t(column.title)}
                   </p>
                   <ul className='space-y-2.5'>
-                    {column.links.map((link, linkIndex) => (
-                      <li key={linkIndex}>
+                    {column.links.map((link) => (
+                      <li key={`${link.href}-${link.text}`}>
                         <FooterLinkItem link={link} />
                       </li>
                     ))}
@@ -304,12 +338,20 @@ export function Footer(props: FooterProps) {
             </span>
             <LegalLinks leadingSeparator />
           </div>
-          <Link
-            to='/about'
-            className='text-muted-foreground hover:text-foreground text-xs transition-colors duration-200'
-          >
-            {t('About')}
-          </Link>
+          <div className='flex items-center gap-3'>
+            <Link
+              to='/pricing'
+              className='text-muted-foreground hover:text-foreground text-xs transition-colors duration-200'
+            >
+              {t('Pricing')}
+            </Link>
+            <Link
+              to='/about'
+              className='text-muted-foreground hover:text-foreground text-xs transition-colors duration-200'
+            >
+              {t('About')}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

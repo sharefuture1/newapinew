@@ -26,7 +26,7 @@ import { useTheme } from '@/context/theme-provider'
 import { isLikelyHtml } from '@/lib/content-format'
 import { useAuthStore } from '@/stores/auth-store'
 
-import { Hero, HowItWorks, QuickAccess } from './components'
+import { Hero, HowItWorks, ModelWall } from './components'
 import { useHomePageContent } from './hooks'
 
 // Custom home content may be Markdown/HTML, which pulls in marked, dompurify
@@ -51,7 +51,6 @@ export function Home() {
   const { auth } = useAuthStore()
   const isAuthenticated = !!auth.user
   const { content, isLoaded, isUrl } = useHomePageContent()
-
 
   const syncIframePreferences = useCallback(() => {
     try {
@@ -146,7 +145,7 @@ export function Home() {
     <PublicLayout showMainContainer={false}>
       <main>
         <Hero isAuthenticated={isAuthenticated} />
-        <QuickAccess />
+        <ModelWall />
         <Suspense fallback={null}>
           <PricePreview />
         </Suspense>

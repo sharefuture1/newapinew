@@ -136,10 +136,16 @@ export function ThemeCustomizationProvider(props: {
   const configuredPreset = useSystemConfigStore(
     (state) => state.config.themePreset
   )
+  // WendingAI migration (2027-01): production still stores the legacy
+  // forced preset 'anthropic' in the database; map it to the house
+  // 'wending' preset here instead of changing the stored value. A
+  // user-chosen anthropic preset (allowUserTheme on) is unaffected.
+  const mappedConfiguredPreset =
+    configuredPreset === 'anthropic' ? 'wending' : configuredPreset
   const forcedPreset: ThemePreset | null =
     allowUserTheme === false &&
-    THEME_PRESET_VALUES.has(configuredPreset as ThemePreset)
-      ? (configuredPreset as ThemePreset)
+    THEME_PRESET_VALUES.has(mappedConfiguredPreset as ThemePreset)
+      ? (mappedConfiguredPreset as ThemePreset)
       : null
   const effectivePreset = forcedPreset ?? preset
 

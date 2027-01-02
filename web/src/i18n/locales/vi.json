@@ -7360,6 +7360,17 @@
     "Original project": "Original project",
     "This service runs a modified version. Source code": "This service runs a modified version. Source code",
     "Quick start": "Quick start",
-    "Copy curl example": "Copy curl example"
+    "Copy curl example": "Copy curl example",
+    "One API key. Every model you need.": "One API key. Every model you need.",
+    "OpenAI-compatible API": "OpenAI-compatible API",
+    "One endpoint and one balance for GPT, Claude, Gemini, DeepSeek and more — drop-in OpenAI-compatible, pay as you go.": "One endpoint and one balance for GPT, Claude, Gemini, DeepSeek and more — drop-in OpenAI-compatible, pay as you go.",
+    "Get an API key": "Get an API key",
+    "View models & pricing": "View models & pricing",
+    "Every major model family, one key": "Every major model family, one key",
+    "Per-token pricing in USD is shown in the console after sign-in.": "Per-token pricing in USD is shown in the console after sign-in.",
+    "Image models": "Image models",
+    "WendingAI Shop": "WendingAI Shop",
+    "Copy Python example": "Copy Python example",
+    "preset.wending": "WendingAI"
   }
 }
