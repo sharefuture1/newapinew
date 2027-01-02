@@ -7360,6 +7360,17 @@
     "Original project": "原專案",
     "This service runs a modified version. Source code": "本服務運行的是修改版本，原始碼",
     "Quick start": "Quick start",
-    "Copy curl example": "Copy curl example"
+    "Copy curl example": "Copy curl example",
+    "One API key. Every model you need.": "一把 Key，接入主流大模型",
+    "OpenAI-compatible API": "OpenAI 相容 API",
+    "One endpoint and one balance for GPT, Claude, Gemini, DeepSeek and more — drop-in OpenAI-compatible, pay as you go.": "一個介面、一個餘額，接入 GPT、Claude、Gemini、DeepSeek 等主流模型——相容 OpenAI 協定，按量付費。",
+    "Get an API key": "取得 API 金鑰",
+    "View models & pricing": "查看模型與定價",
+    "Every major model family, one key": "主流模型家族，一把 Key 全接入",
+    "Per-token pricing in USD is shown in the console after sign-in.": "登入後可在控制台查看美元計價的按 token 價格。",
+    "Image models": "圖像模型",
+    "WendingAI Shop": "穩定點AI 商城",
+    "Copy Python example": "複製 Python 範例",
+    "preset.wending": "WendingAI"
   }
 }
